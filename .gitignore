@@ -2,3 +2,25 @@
 /received/
 /features/
 /.idea/
+
+# Bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Distribution
+/dist/
+/build/
+*.egg-info/
+
+# Environment
+.env
+.env.*
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/

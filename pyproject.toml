@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wx-channel"
+version = "1.0.0"
+description = "WeChat iLink bot channel — async Python SDK for WeChat messaging"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "WxChannel Contributors" },
+]
+keywords = ["wechat", "ilink", "bot", "messaging", "async", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "aiohttp>=3.9.0",
+    "qrcode>=7.4.0",
+    "Pillow>=10.0.0",
+    "cryptography>=41.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/manymore13/wx_channel"
+Repository = "https://github.com/manymore13/wx_channel"
+Issues = "https://github.com/manymore13/wx_channel/issues"
+
+[tool.setuptools.packages.find]
+include = ["wx_channel*"]
