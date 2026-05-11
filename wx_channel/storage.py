@@ -8,7 +8,7 @@ from .types import AccountInfo
 
 logger = logging.getLogger(__name__)
 
-_DIR = Path.home() / ".wx_notify"
+_DIR = Path.home() / ".wx_channel"
 _FILE = _DIR / "accounts.json"
 _BACKUP = _DIR / "accounts.json.bak"
 

@@ -28,7 +28,7 @@ _SENTINEL = WeixinMessage()
 
 
 def _gen_client_id() -> str:
-    return f"wx_notify_{uuid.uuid4().hex[:12]}"
+    return f"wx_channel_{uuid.uuid4().hex[:12]}"
 
 
 def _to_base64(hex_str: str) -> str:
