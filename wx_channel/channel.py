@@ -56,8 +56,8 @@ class WxChannel:
         return cls(account)
 
     @classmethod
-    async def from_saved(cls, user_id: str) -> Optional["WxChannel"]:
-        account = load_one(user_id)
+    async def from_saved(cls, bot_id: str) -> Optional["WxChannel"]:
+        account = load_one(bot_id)
         if account is None:
             return None
         return cls(account)
@@ -67,8 +67,12 @@ class WxChannel:
         return load_all()
 
     @property
-    def user_id(self) -> str:
-        return self._account.user_id
+    def bot_id(self) -> str:
+        return self._account.bot_id
+
+    @property
+    def wx_user_id(self) -> str:
+        return self._account.wx_user_id
 
     @property
     def is_connected(self) -> bool:
@@ -102,7 +106,7 @@ class WxChannel:
         self._client = iLinkClient(self._account)
         await self._client.open()
         self._task = asyncio.create_task(self._poll_loop())
-        logger.info("WxChannel connected user=%s", self._account.user_id)
+        logger.info("WxChannel connected bot=%s", self._account.bot_id)
 
     async def disconnect(self) -> None:
         self._running = False
@@ -118,7 +122,7 @@ class WxChannel:
             await self._client.close()
             self._client = None
         self._unblock_queue()
-        logger.info("WxChannel disconnected user=%s", self._account.user_id)
+        logger.info("WxChannel disconnected bot=%s", self._account.bot_id)
 
     async def send_text(
         self,

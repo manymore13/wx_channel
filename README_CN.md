@@ -43,7 +43,8 @@ from wx_channel import WxChannel
 async def login():
     # 终端生成二维码，用微信扫码登录
     channel = await WxChannel.from_login(timeout_sec=300)
-    print(f"登录成功: {channel.user_id}")
+    print(f"登录成功: {channel.bot_id}")
+    print(f"微信用户: {channel.wx_user_id}")
 
 asyncio.run(login())
 ```
@@ -92,7 +93,7 @@ await channel.connect()
 | 方法 | 说明 |
 |--------|-------------|
 | `WxChannel.from_login()` | 扫码登录，返回新 channel |
-| `WxChannel.from_saved(user_id)` | 通过 user_id 加载已保存的账号 |
+| `WxChannel.from_saved(bot_id)` | 通过 bot_id 加载已保存的账号 |
 | `WxChannel.list_accounts()` | 列出所有已保存的账号 |
 | `channel.connect()` | 启动长轮询消息循环 |
 | `channel.disconnect()` | 停止循环并关闭连接 |

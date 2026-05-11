@@ -28,7 +28,7 @@ def save_account(account: AccountInfo) -> None:
     _ensure_dir()
     accounts = load_all()
     for i, a in enumerate(accounts):
-        if a.user_id == account.user_id:
+        if a.bot_id == account.bot_id:
             accounts[i] = account
             _write(accounts)
             return
@@ -41,6 +41,10 @@ def load_all() -> list[AccountInfo]:
         return []
     try:
         data = json.loads(_FILE.read_text(encoding="utf-8"))
+        # Migrate old "user_id" key to "bot_id"
+        for item in data:
+            if "user_id" in item and "bot_id" not in item:
+                item["bot_id"] = item.pop("user_id")
         return [AccountInfo(**item) for item in data]
     except (json.JSONDecodeError, TypeError) as e:
         logger.warning("Failed to load accounts: %s", e)
@@ -48,19 +52,19 @@ def load_all() -> list[AccountInfo]:
         return []
 
 
-def load_one(user_id: str) -> Optional[AccountInfo]:
+def load_one(bot_id: str) -> Optional[AccountInfo]:
     for a in load_all():
-        if a.user_id == user_id:
+        if a.bot_id == bot_id:
             return a
     return None
 
 
-def remove(user_id: str) -> bool:
+def remove(bot_id: str) -> bool:
     try:
         accounts = load_all()
     except OSError:
         return False
-    filtered = [a for a in accounts if a.user_id != user_id]
+    filtered = [a for a in accounts if a.bot_id != bot_id]
     if len(filtered) == len(accounts):
         return False
     try:

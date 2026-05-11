@@ -135,13 +135,13 @@ async def _poll_status(
 
 def _build_account(poll: dict) -> AccountInfo:
     token = poll.get("bot_token", "")
-    user_id = poll.get("ilink_bot_id", "")
+    bot_id = poll.get("ilink_bot_id", "")
     base_url = poll.get("baseurl") or FIXED_BASE_URL
     wx_user_id = poll.get("ilink_user_id", "")
-    if not token or not user_id:
+    if not token or not bot_id:
         raise LoginFailed("Login confirmed but missing token or bot_id")
     account = AccountInfo(
-        user_id=user_id,
+        bot_id=bot_id,
         token=token,
         base_url=base_url,
         wx_user_id=wx_user_id,
@@ -155,9 +155,9 @@ def _clear_stale(account: AccountInfo) -> None:
     if not account.wx_user_id:
         return
     for old in load_all():
-        if old.user_id != account.user_id and old.wx_user_id == account.wx_user_id:
-            logger.info("Removing stale account %s (same wx user)", old.user_id)
-            remove(old.user_id)
+        if old.bot_id != account.bot_id and old.wx_user_id == account.wx_user_id:
+            logger.info("Removing stale account %s (same wx user)", old.bot_id)
+            remove(old.bot_id)
 
 
 def _print_qr(url: str) -> None:

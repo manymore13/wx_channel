@@ -43,7 +43,8 @@ from wx_channel import WxChannel
 async def login():
     # Generates a QR code in terminal. Scan with WeChat.
     channel = await WxChannel.from_login(timeout_sec=300)
-    print(f"Logged in as: {channel.user_id}")
+    print(f"Logged in as: {channel.bot_id}")
+    print(f"Wx user: {channel.wx_user_id}")
 
 asyncio.run(login())
 ```
@@ -92,7 +93,7 @@ await channel.connect()
 | Method | Description |
 |--------|-------------|
 | `WxChannel.from_login()` | QR code login, returns a new channel |
-| `WxChannel.from_saved(user_id)` | Load saved account by user_id |
+| `WxChannel.from_saved(bot_id)` | Load saved account by bot_id |
 | `WxChannel.list_accounts()` | List all saved accounts |
 | `channel.connect()` | Start long-polling message loop |
 | `channel.disconnect()` | Stop loop and close connection |

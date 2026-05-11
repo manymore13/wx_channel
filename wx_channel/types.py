@@ -225,7 +225,7 @@ class SendTypingResponse:
 
 @dataclass
 class AccountInfo:
-    user_id: str = ""
+    bot_id: str = ""
     token: str = ""
     uin: str = ""
     nickname: str = ""
