@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
-    { name = "WxChannel Contributors" },
+    { name = "manymore13" },
 ]
 keywords = ["wechat", "ilink", "bot", "messaging", "async", "sdk"]
 classifiers = [

@@ -4,15 +4,14 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/wx-channel)](https://pypi.org/project/wx-channel/)
 
-**wx-channel** is an async Python SDK for the WeChat iLink bot channel.  
-It lets you log in via QR code, send/receive messages (text, image, file, video, voice), and build WeChat bots with just a few lines of code.
+[中文文档](./README_CN.md)
 
-**wx-channel** 是一个 Python 异步微信 iLink 消息通道 SDK。  
-通过二维码登录，收发文字/图片/文件/视频/语音消息，几行代码即可构建微信机器人。
+**wx-channel** is an async Python SDK for the WeChat iLink bot channel.
+It lets you log in via QR code, send/receive messages (text, image, file, video, voice), and build WeChat bots with just a few lines of code.
 
 ---
 
-## Features | 功能
+## Features
 
 - QR code login with account persistence
 - Receive real-time messages via long-polling (text, image, file, video, voice)
@@ -21,14 +20,7 @@ It lets you log in via QR code, send/receive messages (text, image, file, video,
 - Multi-handler subscription and async message iterator
 - Session management (connect/disconnect with auto-reconnect)
 
-- 二维码扫码登录，账号信息本地持久化
-- 长轮询实时接收消息（文字 / 图片 / 文件 / 视频 / 语音）
-- 发送文字、图片、文件消息
-- CDN 上传下载 + AES-ECB 加解密
-- 多 handler 订阅 + 异步消息迭代器
-- 会话管理（连接/断开/自动重连）
-
-## Installation | 安装
+## Installation
 
 ```bash
 pip install wx-channel
@@ -40,9 +32,9 @@ Or from source:
 pip install git+https://github.com/manymore13/wx_channel.git
 ```
 
-## Quick Start | 快速开始
+## Quick Start
 
-### Login | 登录
+### Login
 
 ```python
 import asyncio
@@ -56,7 +48,7 @@ async def login():
 asyncio.run(login())
 ```
 
-### Receive messages | 接收消息
+### Receive messages
 
 ```python
 import asyncio
@@ -73,7 +65,7 @@ async def listen():
 asyncio.run(listen())
 ```
 
-### Send messages | 发送消息
+### Send messages
 
 ```python
 await channel.send_text(to_user_id="wx_user_id", text="Hello from bot!")
@@ -81,7 +73,7 @@ await channel.send_image(to_user_id="wx_user_id", file_path="./cat.jpg")
 await channel.send_file(to_user_id="wx_user_id", file_path="./doc.pdf")
 ```
 
-### Handler mode | 回调模式
+### Handler mode
 
 ```python
 def on_msg(msg: WeixinMessage):
@@ -127,7 +119,7 @@ await channel.connect()
 - `NetworkError` — HTTP or CDN error
 - `ApiError` — iLink API returned an error
 
-## Requirements | 依赖
+## Requirements
 
 - Python >= 3.10
 - aiohttp >= 3.9.0
@@ -137,4 +129,4 @@ await channel.connect()
 
 ## License
 
-MIT © WxChannel Contributors
+MIT © manymore13
